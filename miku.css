@@ -1,0 +1,226 @@
+/* ============================================================
+   Miku's Forest Stage — song player, dancing Miku, mini game
+   ============================================================ */
+.stage-section{
+  position:relative;
+  background:#0b1f1a;
+  color:var(--cream);
+  overflow:hidden;
+  padding:96px 0 104px;
+}
+.stage-section::before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    radial-gradient(60% 55% at 22% 18%, rgba(57,197,187,.20), transparent 70%),
+    radial-gradient(50% 50% at 82% 78%, rgba(240,180,90,.14), transparent 70%);
+  pointer-events:none;
+}
+.stage-section .container{position:relative;z-index:1}
+.stage-head{max-width:720px;margin-bottom:44px}
+.stage-head .eyebrow{color:var(--amber-2)}
+.stage-head h2{color:var(--cream)}
+.stage-head p{color:rgba(246,241,228,.78)}
+
+.stage-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:28px;
+  align-items:stretch;
+}
+
+/* ---------- Miku stage card ---------- */
+.miku-card{
+  position:relative;
+  border-radius:24px;
+  background:linear-gradient(180deg,#123a33 0%,#0d2a25 100%);
+  border:1px solid rgba(57,197,187,.28);
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.7);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  min-height:520px;
+}
+.miku-card::after{
+  content:"";
+  position:absolute;left:0;right:0;bottom:0;height:120px;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.45));
+  pointer-events:none;
+}
+.stage-lights{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.stage-lights span{
+  position:absolute;top:-20%;width:120px;height:140%;
+  background:linear-gradient(180deg,rgba(57,197,187,.22),transparent 70%);
+  filter:blur(14px);
+  transform-origin:top center;
+  animation:beamSweep 7s ease-in-out infinite alternate;
+}
+.stage-lights span:nth-child(1){left:8%;animation-delay:-1s}
+.stage-lights span:nth-child(2){left:38%;background:linear-gradient(180deg,rgba(240,180,90,.18),transparent 70%);animation-delay:-3s}
+.stage-lights span:nth-child(3){left:68%;animation-delay:-5s}
+@keyframes beamSweep{
+  from{transform:rotate(-14deg) scaleX(.8);opacity:.5}
+  to{transform:rotate(14deg) scaleX(1.15);opacity:1}
+}
+
+.miku-figure{
+  position:relative;
+  flex:1;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding:26px 20px 0;
+  min-height:360px;
+}
+.miku-svg{
+  width:min(300px,72%);
+  height:auto;
+  overflow:visible;
+  transform-origin:50% 100%;
+  animation:mikuBounce 1.1s ease-in-out infinite;
+  filter:drop-shadow(0 18px 26px rgba(0,0,0,.45));
+}
+.miku-svg .tail-l{transform-origin:96px 78px;animation:tailSwayL 1.6s ease-in-out infinite}
+.miku-svg .tail-r{transform-origin:204px 78px;animation:tailSwayR 1.6s ease-in-out infinite}
+.miku-svg .arm-l{transform-origin:112px 150px;animation:armWaveL 1.1s ease-in-out infinite}
+.miku-svg .arm-r{transform-origin:188px 150px;animation:armWaveR 1.1s ease-in-out infinite}
+.miku-svg .head{transform-origin:150px 120px;animation:headBob 1.1s ease-in-out infinite}
+.miku-svg .skirt{transform-origin:150px 200px;animation:skirtSway 1.1s ease-in-out infinite}
+.miku-svg .note{opacity:0;animation:noteFloat 2.4s ease-out infinite}
+.miku-svg .note-2{animation-delay:.8s}
+.miku-svg .note-3{animation-delay:1.6s}
+
+@keyframes mikuBounce{
+  0%,100%{transform:translateY(0) scaleY(1)}
+  50%{transform:translateY(-10px) scaleY(1.015)}
+}
+@keyframes headBob{
+  0%,100%{transform:rotate(-4deg)}
+  50%{transform:rotate(4deg)}
+}
+@keyframes tailSwayL{
+  0%,100%{transform:rotate(4deg)}
+  50%{transform:rotate(-10deg)}
+}
+@keyframes tailSwayR{
+  0%,100%{transform:rotate(-4deg)}
+  50%{transform:rotate(10deg)}
+}
+@keyframes armWaveL{
+  0%,100%{transform:rotate(6deg)}
+  50%{transform:rotate(-34deg)}
+}
+@keyframes armWaveR{
+  0%,100%{transform:rotate(-6deg)}
+  50%{transform:rotate(34deg)}
+}
+@keyframes skirtSway{
+  0%,100%{transform:skewX(-3deg)}
+  50%{transform:skewX(3deg)}
+}
+@keyframes noteFloat{
+  0%{opacity:0;transform:translate(0,0) scale(.6)}
+  20%{opacity:1}
+  100%{opacity:0;transform:translate(18px,-70px) scale(1.1)}
+}
+.miku-svg.paused{animation-play-state:paused}
+.miku-svg.paused *{animation-play-state:paused}
+
+.stage-floor{
+  position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  width:78%;height:26px;border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(57,197,187,.45), transparent 70%);
+  filter:blur(4px);
+  animation:floorPulse 1.1s ease-in-out infinite;
+}
+@keyframes floorPulse{0%,100%{opacity:.55;transform:translateX(-50%) scaleX(.92)}50%{opacity:1;transform:translateX(-50%) scaleX(1.05)}}
+
+/* ---------- player bar ---------- */
+.player-bar{
+  position:relative;z-index:2;
+  display:flex;align-items:center;gap:14px;
+  padding:16px 20px;
+  background:rgba(6,20,17,.72);
+  border-top:1px solid rgba(57,197,187,.22);
+  backdrop-filter:blur(6px);
+}
+.play-btn{
+  width:52px;height:52px;border-radius:50%;border:0;flex:none;
+  background:var(--amber);color:#0b1f1a;
+  display:grid;place-items:center;
+  transition:transform .2s ease, background .2s ease;
+  box-shadow:0 8px 20px -8px rgba(240,180,90,.8);
+}
+.play-btn:hover{transform:scale(1.07);background:var(--amber-2)}
+.play-btn svg{width:22px;height:22px}
+.player-meta{flex:1;min-width:0}
+.player-title{font-family:var(--serif);font-size:1.05rem;margin:0;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-sub{font-size:.78rem;color:rgba(246,241,228,.6);margin:2px 0 0}
+.player-time{font-variant-numeric:tabular-nums;font-size:.8rem;color:rgba(246,241,228,.7);flex:none}
+.player-progress{
+  position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.08);
+}
+.player-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#39c5bb,var(--amber-2));transition:width .2s linear}
+
+/* ---------- game card ---------- */
+.game-card{
+  position:relative;
+  border-radius:24px;
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid rgba(18,55,42,.12);
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.55);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  min-height:520px;
+}
+.game-head{padding:22px 24px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.game-head h3{font-family:var(--serif);font-size:1.5rem;margin:0 0 4px}
+.game-head p{margin:0;font-size:.88rem;color:var(--muted)}
+.game-stats{display:flex;gap:10px;flex:none}
+.game-stat{
+  background:var(--cream);border:1px solid var(--line);border-radius:12px;
+  padding:8px 12px;text-align:center;min-width:66px;
+}
+.game-stat span{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.game-stat strong{font-size:1.15rem;font-variant-numeric:tabular-nums;color:var(--forest)}
+.game-canvas-wrap{
+  position:relative;flex:1;margin:0 18px;border-radius:16px;overflow:hidden;
+  background:radial-gradient(120% 100% at 50% 0%, #1d4a3c 0%, #0c241e 70%);
+  min-height:300px;
+  cursor:crosshair;
+  touch-action:manipulation;
+}
+#fireflyCanvas{display:block;width:100%;height:100%}
+.game-overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px;gap:10px;
+  background:rgba(8,26,22,.78);
+  color:var(--cream);
+  transition:opacity .3s ease;
+}
+.game-overlay.hidden{opacity:0;pointer-events:none}
+.game-overlay h4{font-family:var(--serif);font-size:1.5rem;margin:0}
+.game-overlay p{margin:0;font-size:.9rem;color:rgba(246,241,228,.8);max-width:300px}
+.game-overlay .btn{margin-top:6px}
+.game-foot{padding:14px 24px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.game-foot p{margin:0;font-size:.8rem;color:var(--muted)}
+.game-foot .btn{padding:9px 18px;font-size:.85rem}
+.game-foot .btn-ghost{color:var(--forest);border-color:rgba(18,55,42,.35);background:transparent}
+.game-foot .btn-ghost:hover{background:var(--forest);color:var(--cream)}
+
+@media (max-width:980px){
+  .stage-grid{grid-template-columns:1fr}
+  .miku-card,.game-card{min-height:0}
+  .miku-figure{min-height:320px}
+}
+@media (max-width:480px){
+  .stage-section{padding:72px 0 80px}
+  .game-head{flex-direction:column}
+  .game-stats{width:100%}
+  .game-stat{flex:1}
+  .player-bar{padding:14px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .miku-svg,.miku-svg *,.stage-lights span,.stage-floor{animation:none !important}
+}

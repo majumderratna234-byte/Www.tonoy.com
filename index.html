@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wildlife Encyclopedia — A Field Guide to Animals, Plants &amp; the Human Body</title>
+<meta name="description" content="A polished field guide combining eight chapters of natural history: horse, lion, blue whale, goat, panther, the animal kingdom, the human body, plants, fruits and food.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="miku.css">
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="#top" class="brand" aria-label="Wildlife Encyclopedia home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 3c5 4 9 8 9 14a9 9 0 0 1-18 0c0-6 4-10 9-14z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10v14M16 16l-4-3M16 19l4-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text">Wildlife<em>Encyclopedia</em></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Primary">
+      <a href="#chapters">Chapters</a>
+      <a href="#chapter-1">Horse</a>
+      <a href="#chapter-6">Animal Kingdom</a>
+      <a href="#chapter-7">Human &amp; Plants</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#stage">Stage</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-leaves" aria-hidden="true">
+      <span class="leaf leaf-1"></span>
+      <span class="leaf leaf-2"></span>
+      <span class="leaf leaf-3"></span>
+      <span class="leaf leaf-4"></span>
+      <span class="leaf leaf-5"></span>
+    </div>
+    <div class="container hero-inner">
+      <p class="eyebrow reveal">Natural History · Field Guide · Volume I</p>
+      <h1 class="hero-title reveal">
+        The living world,<br><span class="accent">chapter by chapter.</span>
+      </h1>
+      <p class="hero-lead reveal">
+        From the steppe horse to the blue whale, from the human heart to the baobab tree —
+        eight original chapters of natural history, gathered into one illustrated reference
+        with a searchable question bank and an interactive quiz.
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#chapters" class="btn btn-primary">Explore the chapters</a>
+        <a href="#quiz" class="btn btn-ghost">Test your knowledge</a>
+      </div>
+      <dl class="hero-stats reveal">
+        <div><dt data-count="7">0</dt><dd>Illustrated chapters</dd></div>
+        <div><dt data-count="12">0</dt><dd>Species &amp; subjects</dd></div>
+        <div><dt data-count="180" data-suffix="+">0</dt><dd>Questions answered</dd></div>
+        <div><dt data-count="8">0</dt><dd>Source notebooks</dd></div>
+      </dl>
+    </div>
+    <a href="#chapters" class="scroll-cue" aria-label="Scroll to chapters"><span></span></a>
+  </section>
+
+  <!-- CHAPTER OVERVIEW -->
+  <section class="section chapters-overview" id="chapters">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Contents</p>
+        <h2>Seven chapters, one living library</h2>
+        <p class="section-sub">Each chapter opens with an illustrated profile, followed by the key facts and a question-and-answer bank drawn from the original notes.</p>
+      </div>
+      <div class="chapter-grid">
+        <a class="chapter-card reveal" href="#chapter-1" style="--i:0">
+          <div class="card-img"><img src="images/horse.jpg" alt="Przewalski's horses on the steppe" loading="lazy"></div>
+          <div class="card-body"><span class="card-num">01</span><h3>The Horse</h3><p>Equus ferus caballus — speed, endurance and 50 million years of evolution.</p></div>
+        </a>
+        <a class="chapter-card reveal" href="#chapter-2" style="--i:1">
+          <div class="card-img"><img src="images/lion.jpg" alt="Male lion in the Serengeti" loading="lazy"></div>
+          <div class="card-body"><span class="card-num">02</span><h3>The Lion</h3><p>Panthera leo — the only truly social big cat, and the roar heard for 8 km.</p></div>
+        </a>
+        <a class="chapter-card reveal" href="#chapter-3" style="--i:2">
+          <div class="card-img"><img src="images/whale.jpg" alt="Blue whale at the surface" loading="lazy"></div>
+          <div class="card-body"><span class="card-num">03</span><h3>The Blue Whale</h3><p>Balaenoptera musculus — the largest animal that has ever lived.</p></div>
+        </a>
+        <a class="chapter-card reveal" href="#chapter-4" style="--i:3">
+          <div class="card-img"><img src="images/goat.jpg" alt="Goat on a rocky slope" loading="lazy"></div>
+          <div class="card-body"><span class="card-num">04</span><h3>The Goat</h3><p>Capra hircus — one of the oldest domesticated animals on Earth.</p></div>
+        </a>
+        <a class="chapter-card reveal" href="#chapter-5" style="--i:4">
+          <div class="card-img"><img src="images/panther.jpg" alt="Black panther, a melanistic leopard" loading="lazy"></div>
+          <div class="card-body"><span class="card-num">05</span><h3>The Panther</h3><p>Melanism, hidden rosettes and the science behind the black coat.</p></div>
+        </a>
+        <a class="chapter-card reveal" href="#chapter-6" style="--i:5">
+          <div class="card-img"><img src="images/elephant.jpg" alt="African bush elephant" loading="lazy"></div>
+          <div class="card-body"><span class="card-num">06</span><h3>The Animal Kingdom</h3><p>Mammals, birds, aquatic animals, reptiles and amphibians — with 100+ Q&amp;A.</p></div>
+        </a>
+        <a class="chapter-card reveal" href="#chapter-7" style="--i:6">
+          <div class="card-img"><img src="images/human.jpg" alt="Anatomy of the human body" loading="lazy"></div>
+          <div class="card-body"><span class="card-num">07</span><h3>Human Body, Plants &amp; Food</h3><p>Body systems, the plant kingdom, fruits and the science of nutrition.</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 1 -->
+  <section class="section chapter" id="chapter-1">
+    <div class="container chapter-layout">
+      <div class="chapter-media reveal">
+        <img src="images/horse.jpg" alt="Przewalski's horses on the steppe" loading="lazy">
+        <span class="chapter-tag">Chapter 01</span>
+      </div>
+      <div class="chapter-content">
+        <p class="eyebrow reveal">Equus ferus caballus</p>
+        <h2 class="reveal">The Horse</h2>
+        <p class="lead reveal">The domestic horse is a large, herbivorous mammal in the family Equidae, domesticated around 3500–4000 BCE on the Eurasian steppes. Built for speed, endurance and social living, horses reshaped human agriculture, warfare, transportation and sport.</p>
+
+        <div class="fact-grid">
+          <div class="fact reveal"><span>50 million</span><small>years of evolution</small></div>
+          <div class="fact reveal"><span>350°</span><small>monocular vision</small></div>
+          <div class="fact reveal"><span>300+</span><small>breeds worldwide</small></div>
+          <div class="fact reveal"><span>4</span><small>natural gaits</small></div>
+        </div>
+
+        <div class="accordion" data-accordion>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">Ancestry <span class="acc-icon"></span></button>
+            <div class="acc-body"><p>Horses evolved over 50 million years in North America from <em>Eohippus</em> — a dog-sized, four-toed forest browser — into modern single-toed grazers adapted to open grasslands. They migrated across the Bering land bridge into Eurasia before going extinct in the Americas at the end of the last Ice Age, later returning with European explorers in the 15th century.</p></div>
+          </div>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">Wild relatives <span class="acc-icon"></span></button>
+            <div class="acc-body"><p>Only one truly wild subspecies survives today — Przewalski's horse (<em>Equus ferus przewalskii</em>), native to Central Asia. Most "wild" horses, such as American mustangs and Australian brumbies, are feral descendants of domesticated stock.</p></div>
+          </div>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">Domestication <span class="acc-icon"></span></button>
+            <div class="acc-body"><p>Genetic evidence points to the Pontic–Caspian steppe (modern-day Ukraine, southern Russia and Kazakhstan) as the primary cradle of modern domestic horses, originally kept for meat and milk before being ridden and hitched to chariots.</p></div>
+          </div>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">Anatomy &amp; senses <span class="acc-icon"></span></button>
+            <div class="acc-body">
+              <p><strong>Single-toed hooves:</strong> horses run on the tip of a single elongated middle digit, encased in a keratin hoof. A shock-absorbing pad called the frog helps pump blood back up the leg with every step.</p>
+              <p><strong>Digestion:</strong> as non-ruminant herbivores, horses rely on hindgut fermentation. With small stomachs and an inability to vomit, they are designed to graze continuously and are prone to fatal colic if their diet changes abruptly.</p>
+              <p><strong>Senses:</strong> eyes on the sides of the head grant nearly 350-degree monocular vision, leaving small blind spots directly in front of the nose and behind the tail. Their large, mobile ears rotate independently up to 180 degrees to pinpoint sounds.</p>
+              <p><strong>Sleep:</strong> a specialised stay apparatus lets horses doze while standing, but they still need to lie down for 30–60 minutes a day to enter deep REM sleep.</p>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">Behaviour, gaits &amp; breeds <span class="acc-icon"></span></button>
+            <div class="acc-body">
+              <p><strong>Herd dynamics:</strong> as flight-oriented prey animals, horses live in structured herds led by a dominant mare who guides the group to food and water, while a stallion typically defends the perimeter. They communicate through subtle ear positions, tail carriage, snorts, nickers and mutual grooming.</p>
+              <p><strong>Four natural gaits:</strong> the <em>walk</em> (slow, four-beat, always at least two feet on the ground); the <em>trot</em> (two-beat diagonal gait); the <em>canter</em> (three-beat asymmetrical gait with a brief suspension); and the <em>gallop</em> (fast, four-beat gait with a full suspension phase).</p>
+              <p><strong>Major breed types:</strong> over 300 breeds fall into three broad categories — hot-bloods (Arabians, Thoroughbreds — speed and agility), cold-bloods (Clydesdales, Shires, Percherons — heavy draft horses) and warmbloods (Hanoverians, Dutch Warmbloods — equestrian sport).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2 -->
+  <section class="section chapter chapter-alt" id="chapter-2">
+    <div class="container chapter-layout reverse">
+      <div class="chapter-media reveal">
+        <img src="images/lion.jpg" alt="Male lion in the Serengeti" loading="lazy">
+        <span class="chapter-tag">Chapter 02</span>
+      </div>
+      <div class="chapter-content">
+        <p class="eyebrow reveal">Panthera leo</p>
+        <h2 class="reveal">The Lion</h2>
+        <p class="lead reveal">The lion is a large, muscular apex predator in the family Felidae and the second-largest living cat after the tiger. Uniquely social among big cats, lions live in cooperative family groups called prides across sub-Saharan Africa, with one small relict population surviving in western India.</p>
+
+        <div class="fact-grid">
+          <div class="fact reveal"><span>8 km</span><small>roar carries</small></div>
+          <div class="fact reveal"><span>16–20 h</span><small>rest per day</small></div>
+          <div class="fact reveal"><span>85–90%</span><small>hunting by lionesses</small></div>
+          <div class="fact reveal"><span>~110</span><small>days gestation</small></div>
+        </div>
+
+        <div class="accordion" data-accordion>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">Subspecies &amp; habitat <span class="acc-icon"></span></button>
+            <div class="acc-body">
+              <p><strong>Two living subspecies:</strong> modern taxonomy recognises <em>Panthera leo leo</em> (West/Central Africa and India) and <em>Panthera leo melanochaita</em> (Southern and East Africa).</p>
+              <p><strong>Asiatic lions:</strong> once ranging from Greece to central India, they now survive solely in and around the Gir Forest in Gujarat, India (roughly 700–900 individuals). They are slightly smaller than African lions, have a distinct longitudinal fold of skin along the belly, and males tend to have sparser manes.</p>
+              <p><strong>Preferred terrain:</strong> open woodlands, scrub and grassy savannas rather than dense rainforests, giving them cover to stalk prey and visibility to defend territory.</p>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">Pride structure &amp; social behaviour <span class="acc-icon"></span></button>
+            <div class="acc-body">
+              <p><strong>Matrilineal core:</strong> a pride typically consists of 4 to 12 related adult females, their cubs, and a coalition of 1 to 4 adult males. Females stay in their birth pride for life, while young males are driven out around age 2–3 to form nomadic coalitions.</p>
+              <p><strong>The mane's purpose:</strong> only male lions grow thick manes, which darken with age and testosterone. A darker, fuller mane signals health and fighting ability to rivals, attracts mates, and offers protection around the neck during territorial clashes.</p>
+              <p><strong>The roar:</strong> reinforced by an incomplete ossification of the hyoid bone, a lion's roar can travel up to 8 km (5 miles). Prides roar in chorus to advertise territory boundaries and locate separated members.</p>
+              <p><strong>Rest schedule:</strong> lions conserve energy by sleeping or resting 16 to 20 hours a day, becoming most active at dusk, night and dawn.</p>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">Hunting, diet &amp; reproduction <span class="acc-icon"></span></button>
+            <div class="acc-body">
+              <p><strong>Cooperative hunting:</strong> lionesses do roughly 85–90% of the pride's hunting, using coordinated flanking tactics to ambush prey — especially at night or during storms. Males step in primarily to bring down massive prey like adult Cape buffalo or giraffes, and to defend kills from hyenas.</p>
+              <p><strong>Diet:</strong> obligate carnivores targeting medium-to-large ungulates such as zebras, wildebeest, impalas, warthogs and buffalo. They also readily scavenge kills from hyenas, leopards and cheetahs.</p>
+              <p><strong>Cubs &amp; takeovers:</strong> after a ~110-day gestation, a lioness gives birth away from the pride to 1–4 blind, spotted cubs, introducing them to the group at 6–8 weeks old. Females nurse each other's cubs communally. When a new male coalition ousts the resident males, they typically kill unweaned cubs so the females quickly return to estrus.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3 -->
+  <section class="section chapter" id="chapter-3">
+    <div class="container chapter-layout">
+      <div class="chapter-media reveal">
+        <img src="images/whale.jpg" alt="Blue whale at the surface" loading="lazy">
+        <span class="chapter-tag">Chapter 03</span>
+      </div>
+      <div class="chapter-content">
+        <p class="eyebrow reveal">Balaenoptera musculus</p>
+        <h2 class="reveal">The Blue Whale</h2>
+        <p class="lead reveal">The blue whale is a marine mammal and the largest animal known to have ever lived on Earth — surpassing even the largest dinosaurs in mass. As a baleen whale, it sustains its massive frame by filter-feeding almost exclusively on tiny shrimp-like crustaceans called krill.</p>
+
+        <div class="fact-grid">
+          <div class="fact reveal"><span>188 dB</span><small>loudest call</small></div>
+          <div class="fact reveal"><span>4–6 t</span><small>krill per day</small></div>
+          <div class="fact reveal"><span>2–8 bpm</span><small>heart rate in deep dives</small></div>
+          <div class="fact reveal"><span>90 kg</span><small>gained per day as a calf</small></div>
+        </div>
+
+        <div class="accordion" data-accordion>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">Subspecies &amp; global distribution <span class="acc-icon"></span></button>
+            <div class="acc-body">
+              <p><strong>Four recognised subspecies:</strong> <em>B. m. musculus</em> (North Atlantic and North Pacific); <em>B. m. intermedia</em> (Antarctic blue whale — the largest of all); <em>B. m. brevicauda</em> (pygmy blue whale, Indian Ocean and South Pacific, up to 24 m); and <em>B. m. indica</em> (Northern Indian Ocean, including waters off Sri Lanka and the Bay of Bengal).</p>
+              <p><strong>Migration:</strong> most populations migrate seasonally, feeding in cold, nutrient-rich polar or subpolar waters in summer and travelling toward warmer tropical or subtropical waters in winter to mate and give birth. Northern Indian Ocean populations remain in warm waters year-round.</p>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">Extreme anatomy &amp; physiology <span class="acc-icon"></span></button>
+            <div class="acc-body">
+              <p><strong>Baleen &amp; lunge feeding:</strong> instead of teeth, blue whales have 260–400 fringed plates of keratin called baleen. When lunge feeding, accordion-like ventral throat pleats expand to engulf up to 90–110 tons of water and krill in a single gulp, then the massive tongue — weighing as much as an elephant — pushes the water back out through the baleen.</p>
+              <p><strong>Diet:</strong> during peak summer feeding, a single adult eats 4 to 6 metric tons (up to 40 million krill) per day.</p>
+              <p><strong>Cardiovascular scale:</strong> major arteries like the aorta are wide enough for a human toddler to crawl through. At deep dives, a blue whale's heart rate drops to just 2–8 beats per minute to conserve oxygen, rising to 25–37 beats per minute at the surface.</p>
+              <p><strong>Blowhole:</strong> a pair of blowholes on top of the head expels air and condensed vapour in a vertical column up to 9–12 metres (30–40 feet) high.</p>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">Behaviour, vocalisations &amp; life cycle <span class="acc-icon"></span></button>
+            <div class="acc-body">
+              <p><strong>Loudest calls in the ocean:</strong> blue whales produce deep, low-frequency pulses, groans and moans reaching 180–188 decibels — louder than a jet engine. Because much of the sound sits below human hearing (10–40 Hz), these calls can travel hundreds of kilometres underwater.</p>
+              <p><strong>Social habits:</strong> unlike dolphins or humpbacks, blue whales usually travel alone or in pairs, occasionally gathering in loose aggregations where krill swarms are dense.</p>
+              <p><strong>Calves:</strong> females give birth every 2–3 years after a 10–12 month gestation. A newborn calf is already 7–8 metres (23–26 ft) long and weighs 2.5–3 metric tons — larger at birth than an adult hippopotamus. Drinking 200+ litres of fat-rich milk daily, calves gain roughly 90 kg (200 lbs) every 24 hours until weaning at 6–8 months.</p>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">Whaling history &amp; modern threats <span class="acc-icon"></span></button>
+            <div class="acc-body">
+              <p><strong>Near extinction:</strong> too fast and heavy for early wooden whaling boats, blue whales became primary targets after the invention of steam-powered ships and explosive harpoons in the late 19th century. Twentieth-century commercial whaling wiped out up to 99% of Antarctic blue whales (over 360,000 killed globally) before the International Whaling Commission banned hunting them in 1966.</p>
+              <p><strong>Current dangers:</strong> while populations are slowly recovering, blue whales still face ship strikes in busy shipping lanes, entanglement in fishing gear, underwater noise pollution that disrupts communication, and warming oceans reducing krill abundance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4 -->
+  <section class="section chapter chapter-alt" id="chapter-4">
+    <div class="container chapter-layout reverse">
+      <div class="chapter-media reveal">
+        <img src="images/goat.jpg" alt="Goat on a rocky slope" loading="lazy">
+        <span class="chapter-tag">Chapter 04</span>
+      </div>
+      <div class="chapter-content">
+        <p class="eyebrow reveal">Capra hircus</p>
+        <h2 class="reveal">The Goat</h2>
+        <p class="lead reveal">Goats are among the oldest domesticated animals, valued globally for milk, meat, fibre and land management. Agile, curious and highly adaptable, they thrive in climates ranging from arid mountains to tropical plains.</p>
+
+        <div class="fact-grid">
+          <div class="fact reveal"><span>10,000+</span><small>years since domestication</small></div>
+          <div class="fact reveal"><span>320–340°</span><small>field of vision</small></div>
+          <div class="fact reveal"><span>15–18</span><small>years lifespan</small></div>
+          <div class="fact reveal"><span>300+</span><small>distinct breeds</small></div>
+        </div>
+
+        <div class="accordion" data-accordion>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">Biology &amp; physical traits <span class="acc-icon"></span></button>
+            <div class="acc-body">
+              <p><strong>Classification:</strong> mammals belonging to the family Bovidae and subfamily Caprinae (closely related to sheep).</p>
+              <p><strong>Terminology:</strong> adult males are bucks (or billies), adult females are does (or nannies), young are kids, and castrated males are wethers.</p>
+              <p><strong>Lifespan &amp; size:</strong> typically live 15 to 18 years. Depending on the breed, adults weigh anywhere from 20 kg (dwarf breeds) to over 130 kg (large meat breeds).</p>
+              <p><strong>Vision &amp; anatomy:</strong> goats have horizontal, rectangular pupils that provide a 320-to-340-degree field of vision to spot predators while grazing. Both males and females can grow horns (unless bred to be naturally hornless, called polled), and many have beards and fleshy throat appendages called wattles.</p>
+              <p><strong>Digestive system:</strong> as ruminants, they chew cud and efficiently break down tough fibrous plants.</p>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">Behaviour &amp; diet <span class="acc-icon"></span></button>
+            <div class="acc-body">
+              <p><strong>Browsers, not grazers:</strong> unlike sheep or cattle that prefer grass at ground level, goats are natural browsers. They prefer eating leaves, shrubs, twigs, vines and bark at eye level or higher, often standing on their hind legs to reach branches.</p>
+              <p><strong>Curiosity &amp; intelligence:</strong> goats explore objects with their sensitive upper lips and tongues — they do not actually eat tin cans or garbage, though they will nibble labels and novel items out of curiosity. They learn quickly, solve puzzles for food, and recognise human facial expressions.</p>
+              <p><strong>Social structure:</strong> strongly herd-oriented animals with a clear hierarchy. They become stressed when kept completely isolated and prefer living with other goats or compatible livestock.</p>
+              <p><strong>Agility:</strong> split hooves with soft, gripping pads and hard outer edges allow them to climb steep cliffs, rocks and even low-hanging trees with ease.</p>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">History &amp; domestication <span class="acc-icon"></span></button>
+            <div class="acc-body">
+              <p>Goats were domesticated roughly 10,000 to 11,000 years ago in the Zagros Mountains of modern-day Iran from the wild bezoar ibex (<em>Capra aegagrus</em>). Early Neolithic farmers relied on them as portable sources of milk, meat, hides and sinew, making them foundational to the rise of agriculture.</p>
+              <p><strong>Major uses &amp; popular breeds:</strong> over 300 distinct breeds exist worldwide, generally grouped by their primary agricultural role — dairy, meat, fibre (mohair and cashmere) and land management.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 5 -->
+  <section class="section chapter" id="chapter-5">
+    <div class="container chapter-layout">
+      <div class="chapter-media reveal">
+        <img src="images/panther.jpg" alt="Black panther, a melanistic leopard" loading="lazy">
+        <span class="chapter-tag">Chapter 05</span>
+      </div>
+      <div class="chapter-content">
+        <p class="eyebrow reveal">Panthera — melanistic leopard &amp; jaguar</p>
+        <h2 class="reveal">The Panther</h2>
+        <p class="lead reveal">A panther is not a distinct species of big cat. Instead, the term refers to large cats belonging to the genus <em>Panthera</em> — most commonly black panthers, which are melanistic (all-black) colour variants of leopards in Asia and Africa, or jaguars in the Americas.</p>
+
+        <div class="fact-grid">
+          <div class="fact reveal"><span>Dominant</span><small>melanism gene in jaguars</small></div>
+          <div class="fact reveal"><span>Recessive</span><small>melanism gene in leopards</small></div>
+          <div class="fact reveal"><span>&lt;250</span><small>Florida panthers in the wild</small></div>
+          <div class="fact reveal"><span>2</span><small>species behind the name</small></div>
+        </div>
+
+        <div class="accordion" data-accordion>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">The science behind the black coat <span class="acc-icon"></span></button>
+            <div class="acc-body">
+              <p>Black panthers get their dark fur from melanism, a genetic mutation that causes an overproduction of dark pigment (melanin).</p>
+              <p><strong>In jaguars</strong> (<em>Panthera onca</em>): melanism is caused by a dominant gene — if just one parent carries the gene, the cub can be born black.</p>
+              <p><strong>In leopards</strong> (<em>Panthera pardus</em>): melanism is caused by a recessive gene — both parents must carry the gene for a black cub to be born, making black leopards rarer.</p>
+              <p><strong>Hidden spots:</strong> black panthers are not solid black. Under bright sunlight or infrared cameras, their underlying rosettes are still clearly visible beneath the dark coat.</p>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">Black leopard vs. black jaguar <span class="acc-icon"></span></button>
+            <div class="acc-body">
+              <p>Because "panther" applies to two different species on opposite sides of the globe, their physical traits and behaviours differ significantly. Leopards are lighter, more slender climbers found across Africa and Asia; jaguars are stockier, more powerful swimmers native to the Americas. In North America, "panther" is also used as a regional name for the cougar/mountain lion, such as the endangered Florida panther — though cougars are not genetically black.</p>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">Behaviour &amp; hunting <span class="acc-icon"></span></button>
+            <div class="acc-body">
+              <p><strong>Solitary &amp; territorial:</strong> both leopards and jaguars live alone, marking large territories with scent and claw marks. They only come together briefly to mate.</p>
+              <p><strong>Nocturnal ambush predators:</strong> their dark coats give them superior camouflage in dense, shaded rainforests at night, which is why melanistic panthers are far more common in thick jungles (like Malaysia, India and the Amazon) than in open savanna.</p>
+              <p><strong>Vocalisations:</strong> like lions and tigers, members of the genus <em>Panthera</em> have a specialised vocal anatomy that allows them to roar — unlike cougars, which purr, chirp and scream.</p>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <button class="acc-head" aria-expanded="false">Conservation &amp; cultural impact <span class="acc-icon"></span></button>
+            <div class="acc-body">
+              <p><strong>Conservation status:</strong> both leopards (Vulnerable) and jaguars (Near Threatened) face shrinking populations due to deforestation, habitat fragmentation and poaching. The Florida panther (<em>Puma concolor coryi</em>) is critically endangered, with fewer than 250 adults remaining in the wild.</p>
+              <p><strong>Mythology &amp; pop culture:</strong> historically revered in Mesoamerican civilisations (like the Aztecs and Mayans) as symbols of power and the night, the animal also inspired Rudyard Kipling's Bagheera in <em>The Jungle Book</em> and Marvel's Black Panther.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 6 -->
+  <section class="section chapter chapter-alt" id="chapter-6">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Chapter 06</p>
+        <h2>The Animal Kingdom</h2>
+        <p class="section-sub">Animals are living organisms found in nearly all of Earth's habitats — from the depths of the ocean and the freezing Arctic to inside other animals and plants. More than a million and a half species have been identified, with many millions more yet to be discovered.</p>
+      </div>
+
+      <div class="kingdom-grid">
+        <article class="kingdom-card reveal">
+          <div class="kingdom-img"><img src="images/elephant.jpg" alt="African bush elephant" loading="lazy"></div>
+          <div class="kingdom-body">
+            <h3>Mammals</h3>
+            <p>Warm-blooded vertebrates with hair that feed their young with milk. One of the six basic animal groups, mammals live in the sea, in the desert and even in Antarctica — from the vast blue whale to the tiny shrew.</p>
+          </div>
+        </article>
+        <article class="kingdom-card reveal">
+          <div class="kingdom-img"><img src="images/eagle.jpg" alt="White-tailed eagle in flight" loading="lazy"></div>
+          <div class="kingdom-body">
+            <h3>Birds</h3>
+            <p>Warm-blooded vertebrates and the only animals with feathers. About 10,000 species live in habitats from deserts to the open oceans, ranging from the 5.5 cm bee hummingbird to the 2.8 m common ostrich.</p>
+          </div>
+        </article>
+        <article class="kingdom-card reveal">
+          <div class="kingdom-img"><img src="images/dolphin.jpg" alt="Bottlenose dolphin jumping" loading="lazy"></div>
+          <div class="kingdom-body">
+            <h3>Aquatic Animals</h3>
+            <p>Any animal that spends most of its lifetime in water — oceans, rivers, lakes and ponds. Examples include octopus, sea otters, crocodiles and dolphins; the mimic octopus can imitate a flounder, and parrotfish help build the sands of the Maldives.</p>
+          </div>
+        </article>
+        <article class="kingdom-card reveal">
+          <div class="kingdom-img"><img src="images/chameleon.jpg" alt="Chameleon on a branch" loading="lazy"></div>
+          <div class="kingdom-body">
+            <h3>Reptiles &amp; Amphibians</h3>
+            <p>Reptiles are air-breathing, cold-blooded vertebrates covered with scales or bony plates; their ruling age was the dinosaur age. Amphibians are cold-blooded vertebrates without scales that live part of their lives in water and part on land, breathing through their skin.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="qa-panel reveal" id="qa-panel">
+        <div class="qa-toolbar">
+          <div>
+            <h3>Question &amp; Answer Bank</h3>
+            <p class="qa-hint">Search across every question in the animal kingdom — mammals, birds, aquatic life, reptiles and amphibians.</p>
+          </div>
+          <div class="qa-controls">
+            <input type="search" id="qaSearch" class="qa-search" placeholder="Search questions or answers…" aria-label="Search questions">
+            <div class="qa-tabs" id="qaTabs" role="tablist">
+              <button class="qa-tab active" data-group="mammals" role="tab">Mammals</button>
+              <button class="qa-tab" data-group="birds" role="tab">Birds</button>
+              <button class="qa-tab" data-group="aquatic" role="tab">Aquatic</button>
+              <button class="qa-tab" data-group="reptiles" role="tab">Reptiles &amp; Amphibians</button>
+            </div>
+          </div>
+        </div>
+        <div class="qa-list" id="qaList" aria-live="polite"></div>
+        <p class="qa-empty" id="qaEmpty" hidden>No questions match your search.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 7 -->
+  <section class="section chapter" id="chapter-7">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Chapter 07</p>
+        <h2>Human Body, Plants &amp; Food</h2>
+        <p class="section-sub">The human body is an organised collection of body systems, each performing specialised functions. Alongside it: the plant kingdom, the fruits it bears, and the food and drink that sustain us.</p>
+      </div>
+
+      <div class="topic-grid">
+        <article class="topic-card reveal">
+          <div class="topic-img"><img src="images/human.jpg" alt="Anatomy of the human body" loading="lazy"></div>
+          <div class="topic-body">
+            <h3>The Human Body</h3>
+            <p>Body systems are the most complex components of the human body — an organisation of several organs performing complex functions. The major systems include circulatory, digestive, endocrine, immune, lymphatic, muscular, nervous, reproductive, respiratory, skeletal and urinary.</p>
+            <ul class="mini-facts">
+              <li><strong>Skeletal:</strong> an adult has 206 bones; a baby is born with about 270. Two divisions: axial and appendicular.</li>
+              <li><strong>Muscles:</strong> more than 600 in the body; 640 individually named skeletal muscles make up about 50% of body weight.</li>
+              <li><strong>Skin:</strong> covers about 2 square yards; protects against infection and detects temperature, touch and vibration.</li>
+              <li><strong>Heart:</strong> the size of a fist, beating about 72 times per minute, made of cardiac muscle.</li>
+              <li><strong>Liver:</strong> the largest internal organ; processes about 190 gallons of blood a day and can regenerate.</li>
+              <li><strong>Blood:</strong> red cells carry oxygen, white cells defend against disease; four main groups — A, B, AB and O.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="topic-card reveal">
+          <div class="topic-img"><img src="images/plant.jpg" alt="Green leaves on a tree trunk" loading="lazy"></div>
+          <div class="topic-body">
+            <h3>Plants</h3>
+            <p>Plants are rooted to the ground and cannot move around. The first plants were aquatic algae; green algae appeared about 500 million years ago, and when major environmental changes took place, plants emerged from water and colonised land.</p>
+            <ul class="mini-facts">
+              <li><strong>Flowering plants (angiosperms):</strong> the largest group, with about 300,000 known species, divided into dicotyledons and monocotyledons.</li>
+              <li><strong>Non-flowering plants (gymnosperms):</strong> a small group of about 700 species — cycads, conifers and ginkgoes.</li>
+              <li><strong>Desert plants:</strong> fleshy leaves, stems and roots that absorb surface moisture and store water in spongy tissues.</li>
+              <li><strong>Carnivorous plants:</strong> over 600 species that trap and digest insects — the most famous is the Venus flytrap.</li>
+              <li><strong>Trees:</strong> about 70,000 species worldwide; perennial woody plants that provide food, clothing, shelter, energy and medicine.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="topic-card reveal">
+          <div class="topic-img"><img src="images/fruit.jpg" alt="A basket of fruits" loading="lazy"></div>
+          <div class="topic-body">
+            <h3>Fruits</h3>
+            <p>A fruit is the part of a flowering plant that contains the seeds. The skin may be thin, tough or hard; the inside is often sweet and juicy, though some fruits — including nuts — are dry. Fruits develop from a plant's flowers and are a good source of vitamins and minerals.</p>
+            <ul class="mini-facts">
+              <li><strong>Three parts:</strong> the outermost skin (exocarp), the middle (mesocarp) and the inside (endocarp).</li>
+              <li><strong>Exocarps vary:</strong> a hard shell in pineapple or watermelon; soft and edible in peaches or plums.</li>
+              <li><strong>Nutrition:</strong> recognised for their role in preventing vitamin C and vitamin A deficiencies.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="topic-card reveal">
+          <div class="topic-img topic-img-plain" aria-hidden="true"><span>Food &amp; Drink</span></div>
+          <div class="topic-body">
+            <h3>Food &amp; Drinks</h3>
+            <p>Food is any substance consumed by an organism for nutritional support. It may be of animal or fungal origin and contains nutrients such as carbohydrates, fats, proteins, vitamins and minerals. Food is mainly composed of water, proteins and carbohydrates.</p>
+            <ul class="mini-facts">
+              <li><strong>From plants:</strong> fruits, vegetables, legumes, grains and nuts — botanically, tomatoes, peppers and eggplants are fruits.</li>
+              <li><strong>From animals:</strong> meat, eggs, milk and cheese — complete proteins containing all the essential amino acids.</li>
+              <li><strong>Energy:</strong> the energy in food is measured in calories; an average adult needs about 2,500 per day.</li>
+              <li><strong>Water:</strong> the one thing every person must have to live — about 2.5 litres a day.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="qa-panel reveal">
+        <div class="qa-toolbar">
+          <div>
+            <h3>Question &amp; Answer Bank</h3>
+            <p class="qa-hint">Human body, plants, fruits and food — search or switch between topics.</p>
+          </div>
+          <div class="qa-controls">
+            <input type="search" id="qaSearch2" class="qa-search" placeholder="Search questions or answers…" aria-label="Search questions">
+            <div class="qa-tabs" id="qaTabs2" role="tablist">
+              <button class="qa-tab active" data-group="human" role="tab">Human Body</button>
+              <button class="qa-tab" data-group="plants" role="tab">Plants</button>
+              <button class="qa-tab" data-group="fruits" role="tab">Fruits</button>
+              <button class="qa-tab" data-group="food" role="tab">Food &amp; Drinks</button>
+            </div>
+          </div>
+        </div>
+        <div class="qa-list" id="qaList2" aria-live="polite"></div>
+        <p class="qa-empty" id="qaEmpty2" hidden>No questions match your search.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="section quiz-section" id="quiz">
+    <div class="container quiz-wrap">
+      <div class="quiz-intro reveal">
+        <p class="eyebrow">Interactive</p>
+        <h2>Test your knowledge</h2>
+        <p>Ten questions drawn at random from the encyclopedia's question bank. Pick an answer to see whether you're right, then move on — your score is tallied at the end.</p>
+        <div class="quiz-meta">
+          <span><strong id="quizTotal">10</strong> questions</span>
+          <span><strong id="quizPool">0</strong> in the pool</span>
+        </div>
+      </div>
+      <div class="quiz-card reveal" id="quizCard">
+        <div class="quiz-top">
+          <span class="quiz-progress-label" id="quizProgressLabel">Question 1 of 10</span>
+          <span class="quiz-score" id="quizScore">Score: 0</span>
+        </div>
+        <div class="quiz-progress"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+        <h3 class="quiz-question" id="quizQuestion">Loading…</h3>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+        <div class="quiz-actions">
+          <button class="btn btn-primary" id="quizNext" disabled>Next question</button>
+          <button class="btn btn-ghost" id="quizRestart">Restart quiz</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MIKU STAGE -->
+  <section class="section stage-section" id="stage">
+    <div class="container">
+      <div class="stage-head reveal">
+        <p class="eyebrow">Bonus · Music &amp; Play</p>
+        <h2>Miku's Forest Stage</h2>
+        <p>Press play to hear an original vocaloid-style track while Miku dances on stage — then try the firefly-catching mini game. Sound only starts when you click.</p>
+      </div>
+
+      <div class="stage-grid">
+        <!-- Miku + player -->
+        <div class="miku-card reveal">
+          <div class="stage-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="miku-figure">
+            <div class="stage-floor" aria-hidden="true"></div>
+            <svg class="miku-svg" id="mikuSvg" viewBox="0 0 300 400" role="img" aria-label="Animated Hatsune Miku dancing">
+              <defs>
+                <linearGradient id="mikuHair" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#5fe3d8"/><stop offset="1" stop-color="#2aa79e"/>
+                </linearGradient>
+                <linearGradient id="mikuDress" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#3a4a55"/><stop offset="1" stop-color="#222d35"/>
+                </linearGradient>
+              </defs>
+
+              <!-- twin tails -->
+              <g class="tail-l">
+                <path d="M96 78 C40 96 22 190 34 300 C40 350 62 372 78 360 C60 300 66 190 108 110 Z" fill="url(#mikuHair)"/>
+                <path d="M96 78 C52 100 40 180 48 270" fill="none" stroke="#8ff2e9" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+              </g>
+              <g class="tail-r">
+                <path d="M204 78 C260 96 278 190 266 300 C260 350 238 372 222 360 C240 300 234 190 192 110 Z" fill="url(#mikuHair)"/>
+                <path d="M204 78 C248 100 260 180 252 270" fill="none" stroke="#8ff2e9" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+              </g>
+
+              <!-- legs -->
+              <rect x="128" y="300" width="18" height="70" rx="9" fill="#f3d9c6"/>
+              <rect x="154" y="300" width="18" height="70" rx="9" fill="#f3d9c6"/>
+              <rect x="122" y="360" width="30" height="22" rx="8" fill="#1b242b"/>
+              <rect x="148" y="360" width="30" height="22" rx="8" fill="#1b242b"/>
+
+              <!-- skirt -->
+              <g class="skirt">
+                <path d="M112 232 L188 232 L206 312 L94 312 Z" fill="url(#mikuDress)"/>
+                <path d="M112 232 L188 232 L192 250 L108 250 Z" fill="#39c5bb"/>
+                <path d="M100 300 L200 300 L206 312 L94 312 Z" fill="#39c5bb" opacity=".85"/>
+              </g>
+
+              <!-- torso -->
+              <path d="M118 150 L182 150 L190 236 L110 236 Z" fill="#e9eef0"/>
+              <path d="M118 150 L182 150 L184 168 L116 168 Z" fill="#39c5bb"/>
+              <path d="M150 168 L150 236" stroke="#39c5bb" stroke-width="5"/>
+              <path d="M150 176 L138 190 L150 204 L162 190 Z" fill="#39c5bb"/>
+
+              <!-- arms -->
+              <g class="arm-l">
+                <rect x="96" y="150" width="20" height="86" rx="10" fill="#e9eef0"/>
+                <rect x="96" y="150" width="20" height="26" rx="10" fill="#39c5bb"/>
+                <circle cx="106" cy="240" r="11" fill="#f3d9c6"/>
+              </g>
+              <g class="arm-r">
+                <rect x="184" y="150" width="20" height="86" rx="10" fill="#e9eef0"/>
+                <rect x="184" y="150" width="20" height="26" rx="10" fill="#39c5bb"/>
+                <circle cx="194" cy="240" r="11" fill="#f3d9c6"/>
+              </g>
+
+              <!-- head -->
+              <g class="head">
+                <ellipse cx="150" cy="104" rx="46" ry="48" fill="#f7e2d2"/>
+                <!-- hair cap -->
+                <path d="M102 100 C102 58 122 40 150 40 C178 40 198 58 198 100 C190 78 176 70 150 70 C124 70 110 78 102 100 Z" fill="url(#mikuHair)"/>
+                <path d="M104 96 C96 120 100 140 108 150 C108 128 112 112 120 100 Z" fill="url(#mikuHair)"/>
+                <path d="M196 96 C204 120 200 140 192 150 C192 128 188 112 180 100 Z" fill="url(#mikuHair)"/>
+                <!-- bangs -->
+                <path d="M112 84 C120 66 136 60 150 60 C164 60 180 66 188 84 C176 78 164 82 156 92 C150 80 140 78 132 88 C126 80 118 80 112 84 Z" fill="url(#mikuHair)"/>
+                <!-- eyes -->
+                <ellipse cx="132" cy="108" rx="9" ry="11" fill="#1f6f6a"/>
+                <ellipse cx="168" cy="108" rx="9" ry="11" fill="#1f6f6a"/>
+                <circle cx="135" cy="104" r="3" fill="#fff"/>
+                <circle cx="171" cy="104" r="3" fill="#fff"/>
+                <path d="M122 96 Q132 90 142 96" fill="none" stroke="#2aa79e" stroke-width="3" stroke-linecap="round"/>
+                <path d="M158 96 Q168 90 178 96" fill="none" stroke="#2aa79e" stroke-width="3" stroke-linecap="round"/>
+                <!-- blush + mouth -->
+                <ellipse cx="120" cy="122" rx="8" ry="4" fill="#f2a3a3" opacity=".55"/>
+                <ellipse cx="180" cy="122" rx="8" ry="4" fill="#f2a3a3" opacity=".55"/>
+                <path d="M142 126 Q150 134 158 126" fill="none" stroke="#b25a5a" stroke-width="3" stroke-linecap="round"/>
+                <!-- headset -->
+                <path d="M100 100 C100 56 122 34 150 34 C178 34 200 56 200 100" fill="none" stroke="#1b242b" stroke-width="7" stroke-linecap="round"/>
+                <rect x="92" y="96" width="16" height="30" rx="8" fill="#1b242b"/>
+                <rect x="192" y="96" width="16" height="30" rx="8" fill="#1b242b"/>
+                <circle cx="100" cy="111" r="5" fill="#39c5bb"/>
+                <circle cx="200" cy="111" r="5" fill="#39c5bb"/>
+                <path d="M100 126 Q112 140 128 140" fill="none" stroke="#1b242b" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="130" cy="140" r="5" fill="#1b242b"/>
+              </g>
+
+              <!-- floating notes -->
+              <g class="note" fill="#f0b45a">
+                <ellipse cx="70" cy="60" rx="7" ry="5"/><rect x="75" y="34" width="3" height="26"/>
+              </g>
+              <g class="note note-2" fill="#5fe3d8">
+                <ellipse cx="232" cy="50" rx="7" ry="5"/><rect x="237" y="24" width="3" height="26"/>
+              </g>
+              <g class="note note-3" fill="#f0b45a">
+                <ellipse cx="250" cy="120" rx="6" ry="4"/><rect x="254" y="98" width="3" height="22"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="player-bar">
+            <div class="player-progress"><div class="player-progress-fill" id="playerProgress"></div></div>
+            <button class="play-btn" id="playBtn" aria-label="Play song" aria-pressed="false">
+              <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <div class="player-meta">
+              <p class="player-title">Forest Beat — Miku's Theme</p>
+              <p class="player-sub">Original vocaloid-style track · 128 BPM</p>
+            </div>
+            <span class="player-time" id="playerTime">0:00</span>
+          </div>
+          <audio id="mikuAudio" src="audio/miku_forest_beat.mp3" preload="none"></audio>
+        </div>
+
+        <!-- Mini game -->
+        <div class="game-card reveal">
+          <div class="game-head">
+            <div>
+              <h3>Firefly Catch</h3>
+              <p>Tap the glowing fireflies before they fade.</p>
+            </div>
+            <div class="game-stats">
+              <div class="game-stat"><span>Score</span><strong id="gameScore">0</strong></div>
+              <div class="game-stat"><span>Time</span><strong id="gameTime">30</strong></div>
+            </div>
+          </div>
+          <div class="game-canvas-wrap" id="gameWrap">
+            <canvas id="fireflyCanvas" aria-label="Firefly catching mini game"></canvas>
+            <div class="game-overlay" id="gameOverlay">
+              <h4 id="gameOverlayTitle">Ready to catch fireflies?</h4>
+              <p id="gameOverlayText">You have 30 seconds. Each firefly is worth 10 points — catch the golden ones for 30.</p>
+              <button class="btn btn-primary" id="gameStart">Start game</button>
+            </div>
+          </div>
+          <div class="game-foot">
+            <p>Best score: <strong id="gameBest">0</strong></p>
+            <button class="btn btn-ghost" id="gameReset">Reset best</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about-section" id="about">
+    <div class="container about-grid">
+      <div class="reveal">
+        <p class="eyebrow">About this edition</p>
+        <h2>One reference, built from eight notebooks</h2>
+        <p>This site gathers eight original HTML chapters — five animal profiles, a survey of the animal kingdom, and a chapter on the human body, plants, fruits and food — into a single, consistent field guide. The original notes were cleaned, structured and cross-linked; the question banks were transcribed and corrected, and the illustrations were sourced from Wikimedia Commons.</p>
+        <p>Every chapter is self-contained: read the profile, open the fact panels, then test yourself in the quiz. The site is fully static — no accounts, no tracking, no server.</p>
+      </div>
+      <div class="about-facts reveal">
+        <div><span>8</span><p>source HTML chapters</p></div>
+        <div><span>7</span><p>consolidated chapters</p></div>
+        <div><span>180+</span><p>cleaned Q&amp;A entries</p></div>
+        <div><span>12</span><p>Wikimedia Commons photographs</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-text">Wildlife<em>Encyclopedia</em></span>
+      <p>A field guide to animals, plants and the human body — compiled from eight original chapters.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#chapters">Chapters</a>
+      <a href="#chapter-6">Animal Kingdom</a>
+      <a href="#chapter-7">Human &amp; Plants</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+    <p class="footer-note">Photographs via Wikimedia Commons. Educational reference — not a substitute for a peer-reviewed source.</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<script src="app.js"></script>
+<script src="miku.js"></script>
+</body>
+</html>
